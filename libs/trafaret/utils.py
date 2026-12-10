@@ -1,7 +1,10 @@
 """
 There will be small helpers to render forms with exist trafarets for DRY.
 """
-import collections
+try:
+    from collections.abc import Mapping
+except ImportError:
+    from collections import Mapping
 from itertools import groupby
 from . import _dd  # noqa
 
@@ -25,7 +28,7 @@ def recursive_unfold(data, prefix='', delimeter='__'):
                     value, concat(prefix, key, delimeter), delimeter):
                 yield pair
 
-    if isinstance(data, collections.Mapping):
+    if isinstance(data, Mapping):
         for pair in unfold_dict(data, prefix, delimeter):
             yield pair
 

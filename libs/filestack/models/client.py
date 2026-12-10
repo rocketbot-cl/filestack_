@@ -1,4 +1,3 @@
-import filestack.models
 from filestack import config
 from filestack.uploads.external_url import upload_external_url
 from filestack.trafarets import STORE_LOCATION_SCHEMA, STORE_SCHEMA
@@ -48,7 +47,9 @@ class Client:
         Returns:
             :class:`filestack.Transformation`
         """
-        return filestack.models.Transformation(apikey=self.apikey, security=self.security, external_url=external_url)
+        from .transformation import Transformation
+
+        return Transformation(apikey=self.apikey, security=self.security, external_url=external_url)
 
     def urlscreenshot(self, url, agent=None, mode=None, width=None, height=None, delay=None):
         """
@@ -72,7 +73,9 @@ class Client:
 
         url_task = utils.return_transform_task('urlscreenshot', params)
 
-        new_transform = filestack.models.Transformation(
+        from .transformation import Transformation
+
+        new_transform = Transformation(
             self.apikey, security=self.security, external_url=url
         )
         new_transform._transformation_tasks.append(url_task)
@@ -120,8 +123,10 @@ class Client:
             :class:`filestack.Filelink`: new Filelink object
         """
         sec = security or self.security
+        from .filelink import Filelink
+
         handle = upload_external_url(url, self.apikey, store_params, security=sec)
-        return filestack.models.Filelink(handle=handle, security=sec)
+        return Filelink(handle=handle, security=sec)
 
     def upload(self, *, filepath=None, file_obj=None, store_params=None, intelligent=False, security=None):
         """
@@ -153,5 +158,7 @@ class Client:
             self.apikey, filepath, file_obj, self.storage, params=store_params, security=security or self.security
         )
 
+        from .filelink import Filelink
+
         handle = response_json['handle']
-        return filestack.models.Filelink(handle, apikey=self.apikey, security=self.security)
+        return Filelink(handle, apikey=self.apikey, security=self.security)

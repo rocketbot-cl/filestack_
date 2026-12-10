@@ -1,4 +1,3 @@
-import filestack.models
 from filestack import utils
 
 
@@ -139,15 +138,19 @@ class ImageTransformationMixin:
         uuid = response['uuid']
         timestamp = response['timestamp']
 
-        return filestack.models.AudioVisual(
+        from filestack.models.audiovisual import AudioVisual
+
+        return AudioVisual(
             new_transform.url, uuid, timestamp, apikey=new_transform.apikey, security=new_transform.security
         )
 
     def _add_transform_task(self, transformation, params):
-        if isinstance(self, filestack.models.Transformation):
+        from filestack.models.transformation import Transformation
+
+        if isinstance(self, Transformation):
             instance = self
         else:
-            instance = filestack.models.Transformation(apikey=None, security=self.security, handle=self.handle)
+            instance = Transformation(apikey=None, security=self.security, handle=self.handle)
 
         params.pop('self')
         params = {k: v for k, v in params.items() if v is not None}

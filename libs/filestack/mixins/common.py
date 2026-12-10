@@ -1,4 +1,3 @@
-import filestack.models
 from filestack.utils import requests
 
 
@@ -64,9 +63,21 @@ class CommonMixin:
         Returns:
             :class:`filestack.Filelink`: new Filelink object
         """
-        instance = self._add_transform_task('store', locals())
+        from filestack.models.filelink import Filelink
+
+        instance = self._add_transform_task('store', {
+            'self': self,
+            'filename': filename,
+            'location': location,
+            'path': path,
+            'container': container,
+            'region': region,
+            'access': access,
+            'base64decode': base64decode,
+            'workflows': workflows,
+        })
         response = requests.post(instance.url)
-        return filestack.models.Filelink(handle=response.json()['handle'])
+        return Filelink(handle=response.json()['handle'])
 
     def download(self, path, security=None):
         """

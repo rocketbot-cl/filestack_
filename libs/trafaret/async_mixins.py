@@ -1,5 +1,8 @@
 import inspect
-from collections import Mapping as AbcMapping
+try:
+    from collections.abc import Mapping as AbcMapping
+except ImportError:
+    from collections import Mapping as AbcMapping
 from .dataerror import DataError
 from .lib import (
     _empty,

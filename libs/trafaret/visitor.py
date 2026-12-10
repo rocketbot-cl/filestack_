@@ -2,7 +2,10 @@
 This module is expirement. API and implementation are unstable.
 Supposed to use with ``Request`` object or something like that.
 """
-from collections import Mapping
+try:
+    from collections.abc import Mapping
+except ImportError:
+    from collections import Mapping
 from . import Trafaret, DataError, Key, catch_error
 from .lib import _empty
 

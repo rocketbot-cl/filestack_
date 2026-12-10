@@ -1,4 +1,3 @@
-import filestack.models
 from filestack.utils import requests
 
 
@@ -41,9 +40,11 @@ class AudioVisual:
         if self.status != 'completed':
             raise Exception('Audio/video conversion not complete!')
 
+        from .filelink import Filelink
+
         response = requests.get(self.url).json()
         handle = response['data']['url'].split('/')[-1]
-        return filestack.models.Filelink(handle, apikey=self.apikey, security=self.security)
+        return Filelink(handle, apikey=self.apikey, security=self.security)
 
     @property
     def status(self):
